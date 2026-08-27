@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuroraOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark" data-wallpaper="aurora">
+    <div id="desktop">
+        <div id="wallpaper">
+            <div class="aurora-layer layer1"></div>
+            <div class="aurora-layer layer2"></div>
+            <div class="aurora-layer layer3"></div>
+            <div class="particles"></div>
+        </div>
+        <div id="desktop-icons"></div>
+        <div id="context-menu" class="context-menu" hidden>
+            <div class="context-item" data-action="new-folder">📁 New Folder</div>
+            <div class="context-item" data-action="new-file">📄 New Text File</div>
+            <div class="context-item" data-action="refresh">🔄 Refresh</div>
+            <hr>
+            <div class="context-item" data-action="personalize">🎨 Personalize</div>
+            <div class="context-item" data-action="settings">⚙️ Settings</div>
+        </div>
+    </div>
+
+    <div id="taskbar">
+        <button id="start-button" class="taskbar-item" aria-label="Start Menu">⬡</button>
+        <div id="taskbar-pinned"></div>
+        <div id="taskbar-running"></div>
+        <div id="taskbar-spacer"></div>
+        <div id="taskbar-tray">
+            <div id="clock">12:00 AM<br><span>Mon Jan 1</span></div>
+        </div>
+    </div>
+
+    <div id="start-menu" hidden>
+        <div class="start-search">
+            <input type="text" id="start-search-input" placeholder="Search applications...">
+        </div>
+        <div class="start-recent">
+            <span class="recent-label">Recent</span>
+            <div id="recent-apps"></div>
+        </div>
+        <div id="start-apps-list"></div>
+        <div class="start-footer">
+            <span id="start-user">👤 User</span>
+            <button id="start-power" title="Restart">⏻</button>
+        </div>
+    </div>
+
+    <div id="windows-container"></div>
+    <div id="notifications-container"></div>
+
+    <template id="window-template">
+        <div class="window">
+            <div class="window-titlebar">
+                <span class="window-title"></span>
+                <div class="window-controls">
+                    <button class="win-min" title="Minimize">─</button>
+                    <button class="win-max" title="Maximize">□</button>
+                    <button class="win-close" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="window-content"></div>
+        </div>
+    </template>
+
+    <template id="notification-template">
+        <div class="notification">
+            <span class="notif-icon">🔔</span>
+            <span class="notif-message"></span>
+            <button class="notif-close">✕</button>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>
